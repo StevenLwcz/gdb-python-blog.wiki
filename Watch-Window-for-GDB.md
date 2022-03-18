@@ -16,6 +16,38 @@ In the dev branch watchwin.py is an improved version of watchwin-basic.py from P
         Toggle display of the variable type and indicator: static(=), global(^) or argument(*).
     (gdb) 
 
+To use, download the Python program, create a GDB command file **myapp-gdb.gdb**. GDB will auto load files in this format.
+
+    so watchwin.py
+    tui new-layout debug1 watch 1 src 2 status 0 cmd 1
+    layout debug1
+
+GDB will go into TUI mode and display the watch window. Add some variables with
+
+    (gdb) watch var1 var2 ...
+
+You can also add the `watch` command to your .gdb file. However only variables which are in scope can be added. So you need to make sure the application is running first.
+
+    b main
+    r
+    so watchwin.py
+    tui new-layout debug1 watch 1 src 2 status 0 cmd 1
+    layout debug1
+    watch var1 var2 ..
+
+One trick to automatically watch variables which are initially out of scope is to use a GDB temp breakpoint and the break point command hook.
+
+    b main
+    tb 73
+    command 2
+    watch var10 var11
+    end
+
+When line 73 is executed then any variables which you know will be in scope will displayed.
+
+When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
+
+    
 
 
 
