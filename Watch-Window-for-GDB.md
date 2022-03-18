@@ -45,7 +45,8 @@ One trick to automatically watch variables which are initially out of scope is t
 
 When line 73 is executed then any variables which you know will be in scope will displayed. When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
 
-I did consider allowing variables which were not in scope to be allowed in advance with `watch`. However this lets one add typedef names and so on which don't have values and so cause exceptions to be thrown. Looking at the Python APIs there is not a way to find in advance what all the possible valid symbols are. The GDB docs admit to the same. You have the same experience with `print` and `display`. The best approach is robust user validation only allowing variable names and hence this can only be done for ones in scope of the Python Symbol APIs.
+I did consider allowing variables which were not in scope to be allowed in advance with `watch`. However this lets one add typedef names and so on which don't have values and so cause exceptions to be thrown. Looking at the Python APIs there is not a way to find in advance what all the possible valid symbols are. The GDB docs admit to the same. You have the same experience with `print` and `display`. The best approach is robust user validation only allowing variable names and hence this can only be done for ones in scope of the Python Symbol APIs from the particular frame GDB is in.
+
 ---
 1: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup).
 
