@@ -16,7 +16,7 @@ In the dev branch [watchwin.py](https://github.com/StevenLwcz/gdb-python-blog/bl
         Toggle display of the variable type and indicator: static(=), global(^) or argument(*).
     (gdb) 
 
-To use, download the Python program, create a GDB command file **myapp-gdb.gdb**. GDB will auto load files in this format[^1].
+To use, download the Python program, create a GDB command file **myapp-gdb.gdb**. GDB will auto load files in this format <sup>1</sup>.
 
     so watchwin.py
     tui new-layout debug1 watch 1 src 2 status 0 cmd 1
@@ -47,7 +47,7 @@ When line 73 is executed then any variables which you know will be in scope will
 
 When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
 
-[^1]: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup).
+1: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup).
 
 
     
