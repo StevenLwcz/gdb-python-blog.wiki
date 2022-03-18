@@ -1,4 +1,4 @@
-In the dev branch [watchwin.py](https://github.com/StevenLwcz/gdb-python-blog/blob/dev/watchwin.py) is an improved version of watchwin-basic.py from Part 3 of the blog series on GDB Python API and Tui Windows. It adds the feature listed at the end of the blog. Here is the inbuilt help from GDB.
+In the dev branch [watchwin.py](https://github.com/StevenLwcz/gdb-python-blog/blob/dev/watchwin.py) is an improved version of watchwin-basic.py from [Part 3 of the blog series on GDB Python API and Tui Windows](https://stevenlwcz.github.io/2022/03/06/The-Gdb-Python-API-For-Tui-Windows-Part-3.html). It adds the features listed at the end of the blog. Here is the inline help from GDB.
 
 
     (gdb) help watch
@@ -43,10 +43,10 @@ One trick to automatically watch variables which are initially out of scope is t
     watch var10 var11
     end
 
-When line 73 is executed then any variables which you know will be in scope will displayed.
+When line 73 is executed then any variables which you know will be in scope will displayed. When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
 
-When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
-
+I did consider allowing variables which were not in scope to be allowed in advance with `watch`. However this lets one add typedef names and so on which don't have values and so cause exceptions to be thrown. Looking at the Python APIs there is not a way to find in advance what all the possible valid symbols are. The GDB docs admit to the same. You have the same experience with `print` and `display`. The best approach is robust user validation only allowing variable names and hence this can only be done for ones in scope of the Python Symbol APIs.
+---
 1: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup).
 
 
