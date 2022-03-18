@@ -1,4 +1,4 @@
-In the dev branch watchwin.py is an improved version of watchwin-basic.py from Part 3 of the blog series on GDB Python API and Tui Windows. It adds the feature listed at the end of the blog. Here is the inbuilt help from GDB.
+In the dev branch [watchwin.py](https://github.com/StevenLwcz/gdb-python-blog/blob/dev/watchwin.py) is an improved version of watchwin-basic.py from Part 3 of the blog series on GDB Python API and Tui Windows. It adds the feature listed at the end of the blog. Here is the inbuilt help from GDB.
 
 
     (gdb) help watch
@@ -16,7 +16,7 @@ In the dev branch watchwin.py is an improved version of watchwin-basic.py from P
         Toggle display of the variable type and indicator: static(=), global(^) or argument(*).
     (gdb) 
 
-To use, download the Python program, create a GDB command file **myapp-gdb.gdb**. GDB will auto load files in this format.
+To use, download the Python program, create a GDB command file **myapp-gdb.gdb**. GDB will auto load files[^1] in this format.
 
     so watchwin.py
     tui new-layout debug1 watch 1 src 2 status 0 cmd 1
@@ -46,6 +46,8 @@ One trick to automatically watch variables which are initially out of scope is t
 When line 73 is executed then any variables which you know will be in scope will displayed.
 
 When a variable goes out of scope, it will be greyed out and if it comes back into scope will restored with the new value.
+
+[^1]: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup)
 
     
 
