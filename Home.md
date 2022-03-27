@@ -1,1 +1,1 @@
-This repository contains the demos in my blogs. However some demos may develop a life of their own.
+This repository contains the demos for my blog. However some demos may develop a life of their own.
