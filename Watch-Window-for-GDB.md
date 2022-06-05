@@ -50,6 +50,8 @@ When line 73 is executed then any variables which you know will be in scope will
 
 I did consider allowing variables which were not in scope to be allowed in advance with `watchw`. However this lets one add typedef names and so on which don't have values and cause exceptions to be thrown. Looking at the Python APIs there is not a way to find in advance all the possible valid symbols. The GDB docs admits to the same. The samw experience is found with `print` and `display`. The best approach is robust user validation only allowing variable names and hence this can only be done for ones in scope of the Python Symbol APIs from the particular frame GDB is in.
 
+Also check out this post: [GDB Watch Window Revisited](https://stevenlwcz.github.io/2022/06/05/GDB-Watch-Window-Revisited.html).
+
 ---
 1: [GDB Basic Setup](https://github.com/StevenLwcz/gdb-python/wiki/Gdb-Basic-Setup).
 
